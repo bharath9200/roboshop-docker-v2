@@ -6,8 +6,8 @@ RUN pip install --prefix=/install -r requirements.txt
 FROM python:3.14-alpine
 WORKDIR /app
 EXPOSE 8080
-RUN groupadd -r roboshop && useradd -r -g roboshop -s /sbin/nologin roboshop \
-    && chown -R roboshop:roboshop /app
+RUN addgroup -S roboshop && adduser -S roboshop -G roboshop && \
+    chown -R roboshop:roboshop /app
 COPY payment-v4/*py .
 COPY --from=builder /install /usr/local
 USER roboshop
