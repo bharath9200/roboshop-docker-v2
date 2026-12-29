@@ -1,4 +1,4 @@
-FROM maven:3.10.2-eclipse-temurin-25 from builder
+FROM maven:3.10.2-eclipse-temurin-25 AS builder
 WORKDIR /app
 COPY shipping-v4/pom.xml .
 COPY shipping-v4/src ./src
