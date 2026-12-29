@@ -7,7 +7,8 @@ RUN mvn clean package
 FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
 EXPOSE 8080
-RUN addgroup -S roboshop && useradd -S roboshop -G roboshop && chown -R roboshop:roboshop /app
+RUN groupadd -r roboshop && useradd -r -g roboshop -s /sbin/nologin roboshop \
+    && chown -R roboshop:roboshop /app
 COPY --from=builder /app/target/shipping.jar shipping.jar
 USER roboshop
 CMD ["java", "-jar" , "shipping.jar"]
